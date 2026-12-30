@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channel CRM for Windows</title>
+<meta name="description" content="A free Windows app that writes, schedules and posts your videos to YouTube, Instagram and TikTok, for up to 12 channels.">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+:root { --green: #0b6b48; --deep: #07452f; --mat: #0d7d56; --ink: #10241b; --soft: #4d6357; --leaf: #edf4ef; --red: #e8463c; --line: #ccdad1; }
+* { box-sizing: border-box; margin: 0; }
+body { font: 18px/1.6 Archivo, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+.in { width: min(1180px, 100% - 40px); margin-inline: auto; }
+a { color: inherit; text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+h1, h2 { font-stretch: 118%; font-weight: 750; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4vw, 48px); }
+
+.top { background: var(--mat) linear-gradient(90deg, rgb(255 255 255 / .09) 2px, transparent 2px) 0 0 / 96px 96px; background-image: linear-gradient(90deg, rgb(255 255 255 / .09) 2px, transparent 2px), linear-gradient(rgb(255 255 255 / .09) 2px, transparent 2px); background-size: 96px 96px; color: #fff; padding: 28px 0 0; }
+.brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+.brand img { width: 36px; border-radius: 9px; box-shadow: 0 0 0 2px rgb(255 255 255 / .3); }
+.say { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px 64px; align-items: end; padding: 64px 0 48px; }
+h1 { font-size: clamp(42px, 6.6vw, 88px); }
+.say p { font-size: 20px; max-width: 36ch; }
+.get { display: inline-block; margin-top: 22px; background: #fff; color: var(--deep); font-weight: 700; font-size: 20px; text-decoration: none; padding: 16px 26px; border-radius: 10px; transition: transform .15s; }
+.get:hover { transform: translateY(-2px); }
+.get.dark { background: var(--green); color: #fff; }
+.note { display: block; margin-top: 12px; font-size: 16px; }
+.film { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px 16px 0 0; background: var(--mat); }
+
+section { padding: 96px 0; }
+.job { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 64px; align-items: center; }
+.job + .job { margin-top: 88px; }
+.job.flip { grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); } .job.flip > div { order: 2; }
+.job p { margin-top: 18px; color: var(--soft); max-width: 44ch; }
+.job img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+
+.need { background: var(--leaf); }
+.need .in { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 80px; }
+dl, ol { margin-top: 28px; } dt { font-weight: 700; } dd { margin: 2px 0 20px; color: var(--soft); max-width: 50ch; }
+ol { padding-left: 26px; } li { margin-bottom: 16px; padding-left: 6px; max-width: 50ch; } li::marker { font-weight: 700; color: var(--green); }
+.last { text-align: left; } .last p { margin-top: 16px; color: var(--soft); max-width: 60ch; }
+footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 16px; color: var(--soft); }
+@media (max-width: 800px) {
+  .say, .job, .job.flip, .need .in { grid-template-columns: minmax(0, 1fr); } .job.flip > div { order: 0; } .say { padding: 44px 0 36px; } section { padding: 64px 0; } .job + .job { margin-top: 60px; }
+}
+@media (prefers-reduced-motion: reduce) { .get { transition: none; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <div class="brand"><img src="icon.svg" alt="">Channel CRM</div>
+    <div class="say">
+      <h1>Drop in a video. It gets posted.</h1>
+      <div>
+        <p>A free Windows app that writes the title, description, hashtags and thumbnail, then posts to YouTube, Instagram and TikTok.</p>
+        <a class="get" href="https://github.com/mateenkhalid82/channel-crm/releases/latest/download/ChannelCRM-Setup.exe">Download for Windows</a>
+        <span class="note">Free. Windows 10 or 11, 64-bit. 240 MB.</span>
+      </div>
+    </div>
+    <video class="film" src="film.mp4" poster="film.jpg" autoplay muted playsinline controls aria-label="A phone playing a Roblox Short drops onto a workbench, then becomes the video inside the Channel CRM editor."></video>
+  </div>
+</header>
+
+<main>
+  <section><div class="in">
+    <div class="job">
+      <div><h2>Give each channel a folder</h2><p>Put a video in the folder. Claude watches it, writes the text and picks a thumbnail. Review it first, or let it go out at the next free time.</p></div>
+      <img src="videos.webp" width="1770" height="1140" loading="lazy" alt="The Videos page with a finished Short, its thumbnail, title and description.">
+    </div>
+    <div class="job flip">
+      <div><h2>Let it make Roblox Shorts</h2><p>Choose a folder with your own gameplay recordings. Claude writes a story, a voice on your PC reads it in English or Hindi, and captions are added.</p></div>
+      <img src="make.webp" width="1770" height="1140" loading="lazy" alt="The Make videos page, with a channel, voice, number of videos and story idea.">
+    </div>
+    <div class="job">
+      <div><h2>Run up to 12 channels</h2><p>Every channel has its own tab with its social accounts, views and posting times. Connect once, and logins stay saved on your PC, encrypted.</p></div>
+      <img src="channel.webp" width="1770" height="1140" loading="lazy" alt="A channel page showing its YouTube, Instagram and TikTok accounts.">
+    </div>
+  </div></section>
+
+  <section class="need"><div class="in">
+    <div>
+      <h2>What you need</h2>
+      <dl>
+        <dt>Your own Claude API key</dt><dd>The app is free. Anthropic bills you for what Claude writes, and you set a monthly limit in the app.</dd>
+        <dt>Keys for the platforms you use</dt><dd>YouTube needs a free Google Cloud key and Instagram a free Meta app. TikTok goes through a Zernio account. The Connect page takes you through each one.</dd>
+        <dt>About 2 GB of space</dt><dd>The app takes 1 GB. It downloads about 0.8 GB of speech files the first time you use them.</dd>
+        <dt>A PC that stays on</dt><dd>Posts go out from your PC, so it has to be on and online at posting time.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Install it</h2>
+      <ol>
+        <li>Download and open <strong>ChannelCRM-Setup.exe</strong>.</li>
+        <li>Windows may say it protected your PC, because the app is new and not signed yet. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+        <li>Open Channel CRM and follow the Connect page.</li>
+        <li>You can close the window. The app keeps posting from the icon next to the clock. Right-click it to quit.</li>
+      </ol>
+    </div>
+  </div></section>
+
+  <section class="last"><div class="in">
+    <h2>Ready when your next video is</h2>
+    <a class="get dark" href="https://github.com/mateenkhalid82/channel-crm/releases/latest/download/ChannelCRM-Setup.exe">Download for Windows</a>
+    <p>Your videos, logins and settings stay on your PC. Videos go to the platforms you connect. The transcript and a few frames go to Claude, so it can write the text.</p>
+  </div></section>
+</main>
+<footer><div class="in">Channel CRM 1.0.0. Not affiliated with YouTube, Instagram, TikTok, Roblox or Anthropic. Pictures show demo data.</div></footer>
+</body>
+</html>
