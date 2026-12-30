@@ -27,6 +27,7 @@ h1 { font-size: clamp(42px, 6.6vw, 88px); }
 .get:hover { transform: translateY(-2px); }
 .get.dark { background: var(--green); color: #fff; }
 .note { display: block; margin-top: 12px; font-size: 16px; }
+.hear { font: inherit; font-weight: 600; font-size: 17px; color: #fff; background: none; border: 0; padding: 12px 0; margin-top: 6px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
 .film { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px 16px 0 0; background: var(--mat); }
 
 section { padding: 96px 0; }
@@ -58,9 +59,10 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 16p
         <p>A free Windows app that writes the title, description, hashtags and thumbnail, then posts to YouTube, Instagram and TikTok.</p>
         <a class="get" href="https://github.com/mateenkhalid82/channel-crm/releases/latest/download/ChannelCRM-Setup.exe">Download for Windows</a>
         <span class="note">Free. Windows 10 or 11, 64-bit. 240 MB.</span>
+        <button class="hear" type="button">Play the tour with sound</button>
       </div>
     </div>
-    <video class="film" src="film.mp4" poster="film.jpg" autoplay muted playsinline controls aria-label="A phone playing a Roblox Short drops onto a workbench, then becomes the video inside the Channel CRM editor."></video>
+    <video class="film" id="tour" src="tour.mp4" poster="tour.jpg" autoplay muted playsinline controls aria-label="A 43 second tour of Channel CRM, from one Roblox Short to a full calendar."><track kind="captions" srclang="en" label="English" src="tour.vtt"></video>
   </div>
 </header>
 
@@ -108,5 +110,10 @@ footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 16p
   </div></section>
 </main>
 <footer><div class="in">Channel CRM 1.0.0. Not affiliated with YouTube, Instagram, TikTok, Roblox or Anthropic. Pictures show demo data.</div></footer>
+<script>
+const tour = document.getElementById("tour");
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) { tour.autoplay = false; tour.pause(); }
+document.querySelector(".hear").onclick = () => { tour.muted = false; tour.currentTime = 0; tour.play(); tour.scrollIntoView({ block: "center" }); };
+</script>
 </body>
 </html>
